@@ -56,6 +56,9 @@ managers; engines don't call engines; nothing calls up.
 - **External calls live in one place** — each external symbol/endpoint is wrapped once
   and recorded in `memory/api_map.md`.
 - Match the surrounding code's style.
+- **LF line endings** — every file an agent writes ends its lines with LF, on Windows as
+  on Linux, never CRLF; these docs included. An existing CRLF file is reported, not
+  converted as a side effect of another change.
 - <project-specific conventions>
 
 ## Configuration
@@ -68,7 +71,9 @@ Never write secret values into any doc — names and defaults only.
 
 ## Memory / docs — keep in sync
 
-Read `memory/MEMORY.md` first, every session. Detailed references:
+Read `memory/MEMORY.md` first, every session. The human's own instructions and
+requirements: <paths, or "none"> — follow them; do not move or rewrite them.
+Detailed references:
 
 | File | Holds |
 |------|-------|
@@ -87,7 +92,22 @@ Read `memory/MEMORY.md` first, every session. Detailed references:
 - config or dependency changed → the tables in `code-index.md`, `project_codebase.md`,
   this file, and the example config file
 - new memory file → one line in `MEMORY.md`
+- planned item done, or a new one appears → "What's Next" in `code-index.md`
 
-Rules: edit in place (no changelogs — git has the history); delete what is no longer
-true; mark status honestly (written ≠ run ≠ verified); record *why*, not only *what*;
-absolute dates only. If code and docs disagree, the code wins — fix the doc.
+Rules for these files:
+
+- **Edit in place** — no changelogs, git has the history; delete what is no longer true.
+- **Keep each file's shape** — its sections, tables and columns stay as they are; new
+  facts go into the existing row or section.
+- **Dense, not chatty** — tables and short bullets; every path, class, method, config key
+  and literal value in backticks.
+- **Honest status** — written ≠ run ≠ verified; never upgrade a status without evidence.
+- **Record *why***, not only *what*. Absolute dates only (`2026-01-31`).
+- **Recipes** in `docs.md` — bold title, "(verified)" only if it was run and observed;
+  what the obvious approach does wrong, then the working steps, numbered.
+- **A new memory file** holds one topic and has the same frontmatter as the existing ones
+  (`name`, `description`, `metadata.type`); link files with `[[name]]`. Typical ones:
+  `runtime.md`, `working_preferences.md`, `<topic>_principles.md`, `<topic>_inventory.md`.
+- **No other planning or analysis documents** unless the human asks for them.
+- **The code wins.** Before relying on a file, function or flag named in these docs, check
+  it still exists; a mismatch means fix the doc.

@@ -27,6 +27,8 @@ symbols with their gotchas.
    `BOOTSTRAP-ADDENDUM.md` into the repo root.
 3. In an agent session, paste `BOOTSTRAP-PROMPT.md` followed by `BOOTSTRAP-ADDENDUM.md`.
 
+`init arcgis <repo root>`, run from the kit root, does steps 1–2.
+
 ## How it relates to the general files
 
 - `memory/api_map.md` stays the single map of what **this project** calls and where it is

@@ -2,8 +2,8 @@
 
 > Paste this whole file into a fresh agent session opened at the root of the repo.
 > It sets up, and then keeps maintaining, four "living" reference files plus an index.
-> Skeletons for every file ship alongside this prompt (`agents/`, `memory/`, `AGENTS.md`);
-> if they are already in the repo, fill them in instead of recreating them.
+> Skeletons for every file ship alongside this prompt (`agents/`, `memory/`, `AGENTS.md`,
+> `CLAUDE.md`); if they are already in the repo, fill them in instead of recreating them.
 > If a domain overlay was copied in as well, paste its `BOOTSTRAP-ADDENDUM.md` after this.
 
 ## Your task
@@ -21,6 +21,7 @@ twice.
 | `memory/docs.md` | "Where is the official documentation, and what did we learn the hard way?" | doc links + verified recipes |
 | `memory/MEMORY.md` | "Which memory files exist?" | one-line-per-file index |
 | `AGENTS.md` | "How must an agent work in this repo?" | standing instructions |
+| `CLAUDE.md` | "How does Claude Code find `AGENTS.md`?" | one line: `@AGENTS.md` |
 
 ## Step 1 — First run (do this now)
 
@@ -32,22 +33,49 @@ twice.
      `*.csproj`, `go.mod`, `pom.xml`, …) plus what is actually imported;
    - every place the code talks to something external (HTTP calls, SDK clients, database
      drivers, message queues, subprocess / CLI, special file formats);
-   - how it is built, run, and tested.
-2. **Architecture.**
+   - how it is built, run, and tested;
+   - docs that already exist for agents or humans: `AGENTS.md`, `CLAUDE.md`, `memory/`,
+     notes or requirements folders, `.cursorrules`, `.github/copilot-instructions.md`,
+     READMEs, ADRs.
+2. **Existing notes and instruction files** — sort them before writing anything new:
+   - **Notes that are memory** (an earlier agent's or human's notes on the code, the
+     libraries, or what was learned): replace stubs copied from another project; move
+     every fact into the kit file that owns it (the table above decides), keeping one
+     statement of each fact. A fact that contradicts code or another note is shown to me,
+     not silently resolved. Then delete the migrated files and list them in the report —
+     git keeps them.
+   - **The human's own instructions and requirements** (an existing `CLAUDE.md`,
+     `instructions.md`, `requirements.md`, rule files for other tools): do not move,
+     rewrite, or copy them. Link them from `AGENTS.md` and follow them. If one conflicts
+     with this prompt, ask me. Report references in them that no longer resolve.
+3. **Make the instructions findable.** Claude Code loads `CLAUDE.md`, not `AGENTS.md`:
+   keep the shipped `CLAUDE.md` (only `@AGENTS.md`) next to `AGENTS.md`, or, if a
+   `CLAUDE.md` already existed, add the line `@AGENTS.md` to it and change nothing else.
+   When the docs live below the folder sessions are opened in (a package or plugin of a
+   larger repo), this nested `CLAUDE.md` is what makes Claude Code load them when it works
+   on files there. Add the equivalent for any other agent I use that does not read
+   `AGENTS.md`.
+4. **Architecture.**
    - If the repo already has a recognisable architecture, **document it as it is**. Do
      not restructure. You may note in your report where IDesign layering would differ.
    - If it has none (new or unstructured project), **propose IDesign layering** (see
      below) and wait for my confirmation before recording it as the rule.
-3. **Fill in the skeletons** with what is actually there. Never invent: if something is
+5. **Fill in the skeletons** with what is actually there. Never invent: if something is
    unknown, write `TBD` or leave the row out. Mark status honestly
    (`Done` / `Working` / `WIP` / `Not started` / `Broken`) — and only call something
    "verified" if it was actually run and observed.
-4. **Rename nothing in the code** and change no behaviour. This step is documentation only.
-5. **Fill in the placeholders in `AGENTS.md`** (project description, how to run,
+6. **Rename nothing in the code** and change no behaviour. This step is documentation only.
+7. **Fill in the placeholders in `AGENTS.md`** (project description, how to run,
    architecture, conventions, env-var table) from the survey. Ask me about anything you
    cannot determine from the code — especially the runtime / toolchain to use and which
    operations are destructive or touch external systems.
-6. Report back: what you wrote, and a short list of open questions.
+8. Report back: what you wrote, which existing files you migrated and deleted, broken
+   references found in the human's files, and a short list of open questions.
+9. **When I have confirmed the report** and the open questions are settled, delete
+   `BOOTSTRAP-PROMPT.md` — and an overlay's `BOOTSTRAP-ADDENDUM.md`, if one was pasted —
+   from the repo. Not before: until then they are the reference for what is still open.
+   First check that `AGENTS.md` holds the Step 2 rule and the style rules below, because
+   after this it is the only copy in the repo; the kit keeps the originals.
 
 ### IDesign layering (the default when the repo has no architecture)
 
@@ -188,4 +216,8 @@ with the reason), and domain files (`<topic>_principles.md`, `<topic>_inventory.
 - **Absolute dates** (`2026-01-31`), never "last week".
 - **Edit in place.** Update the existing row or bullet; do not append a changelog. Delete
   what is no longer true — git history is the changelog.
+- **LF line endings**, on Windows as on Linux — never CRLF, in these files and in anything
+  else you write. If git would check them out as CRLF (`core.autocrlf=true` and no
+  `.gitattributes` rule covering them), say so in the report and propose the rule
+  (`* text=auto eol=lf`); do not change git settings yourself.
 - **Do not create other planning/analysis documents** unless I ask for them.

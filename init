@@ -1,0 +1,4 @@
+#!/bin/sh
+# The "init" command for bash, WSL, Linux and macOS: runs init.sh.
+# On Windows the same command resolves to init.ps1 (PowerShell) or init.cmd (cmd).
+exec bash "$(dirname "$0")/init.sh" "$@"

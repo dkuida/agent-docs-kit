@@ -1,0 +1,3 @@
+# LF everywhere, on Windows too, whatever core.autocrlf says: bash fails on CRLF, and the
+# initializer copies the kit's files byte for byte into other repos.
+* text=auto eol=lf

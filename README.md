@@ -6,9 +6,12 @@ accurate picture of the codebase and of everything learned about the external li
 it uses — without re-reading the code or rediscovering the same gotchas.
 
 ```
+init  init.cmd       the initializer command — runs init.ps1 (Windows) or init.sh (bash, WSL)
 general/            the kit for any software project
 domains/
+  NEW-DOMAIN-PROMPT.md   builds a new overlay from an existing repo, guided by questions
   arcgis/           overlay: ArcGIS Enterprise / Pro automation (Python)
+  exb/              overlay: ArcGIS Experience Builder custom widgets (TypeScript, per widget)
   …                 further overlays are added here (frontend, proof-of-concept, …)
 ```
 
@@ -43,6 +46,7 @@ cheap to keep current.
 | `memory/docs.md` | Where is the documentation, and what did we learn the hard way? | link tables + verified recipes | something is looked up or figured out |
 | `memory/MEMORY.md` | Which memory files exist, and when should I read each? | one line per file | a memory file is added |
 | `AGENTS.md` | How must an agent work here? | standing instructions | conventions change |
+| `CLAUDE.md` | (makes Claude Code load `AGENTS.md`) | one line: `@AGENTS.md` | never |
 
 ### `agents/code-index.md` — the file map
 
@@ -106,9 +110,12 @@ so the same mistake is not repeated on the next item.
 
 ### `AGENTS.md` — what makes it "living"
 
-Agents read `AGENTS.md` automatically. Its "keep in sync" section turns the files from a
-one-off snapshot into part of the definition of done: the docs are updated in the same
-change as the code, by the agent that made the change.
+Most agents read `AGENTS.md` automatically; Claude Code reads `CLAUDE.md`, so the kit
+ships a one-line `CLAUDE.md` that imports it. A nested one also lets Claude Code find
+docs kept for a sub-folder (a package or plugin) when the session is opened higher up.
+The "keep in sync" section of `AGENTS.md` turns the files from a one-off snapshot into
+part of the definition of done: the docs are updated in the same change as the code, by
+the agent that made the change.
 
 ## Architecture stance
 
@@ -128,6 +135,9 @@ Shipped in `general/AGENTS.md`; a project can remove any of them:
 - **The human runs mutations** — the agent does not run code that changes external
   systems without explicit permission.
 - **Match the surrounding style** — small changes, consistent with what is there.
+- **LF line endings** — every file the agent writes uses LF, on Windows as on Linux, never
+  CRLF. The kit itself is pinned to LF by `.gitattributes`, and the initializer copies its
+  files byte for byte.
 
 ## Design rules (what a tool or skill should enforce)
 
@@ -147,13 +157,34 @@ Shipped in `general/AGENTS.md`; a project can remove any of them:
 
 ## How to use
 
-1. Copy the contents of `general/` into the root of the target repo.
-2. Optionally copy a domain overlay on top (see that overlay's `README.md`).
-3. Open an agent session at the repo root and paste `BOOTSTRAP-PROMPT.md` — followed by
-   the overlay's `BOOTSTRAP-ADDENDUM.md` if one was copied.
-4. The agent surveys the repo, fills in the skeletons and the `AGENTS.md` placeholders,
-   and reports open questions (runtime, which operations are destructive, …).
-5. From then on `AGENTS.md` carries the rule; no further prompting is needed.
+1. Run the initializer from this folder with a kit and a target folder; it asks for
+   whichever is left out:
+
+   ```
+   init general <repo root>
+   init arcgis  <repo root>
+   init exb     <extension repo>/widgets/<widget>
+   ```
+
+   `general` copies the contents of `general/`; a domain name copies `general/` and then
+   that overlay on top. The target is the root of the repo — or the folder an overlay
+   names as the unit (for `exb`, each widget folder); it is created when missing. Files
+   already there are kept, so an existing `CLAUDE.md` or `AGENTS.md` is never
+   overwritten — the bootstrap prompt merges into them.
+
+   The command is the same everywhere: `.\init` in PowerShell runs `init.ps1`, in cmd
+   `init.cmd` runs the same script, and `./init` in bash (WSL, Linux, macOS, Git Bash)
+   runs `init.sh`. `init -h` lists the kits. By hand, the same result is the contents of
+   `general/` plus the copies listed in the overlay's `README.md`.
+2. Open an agent session at the target folder and paste `BOOTSTRAP-PROMPT.md` — followed
+   by `BOOTSTRAP-ADDENDUM.md` if an overlay was copied.
+3. The agent surveys the repo, folds notes that already exist into the kit's files (your
+   own instruction and requirement files are linked, never rewritten), fills in the
+   skeletons and the `AGENTS.md` placeholders, and reports open questions (runtime, which
+   operations are destructive, …).
+4. Once you have confirmed the report, the agent deletes `BOOTSTRAP-PROMPT.md` and the
+   addendum. From then on `AGENTS.md` carries the rule — the overlay's `AGENTS.<name>.md`
+   and its ongoing sync rules were merged into it — and no further prompting is needed.
 
 ## Domain overlays
 
@@ -162,6 +193,7 @@ An overlay never replaces the general files; it adds to them.
 | Overlay | For | Adds |
 |---------|-----|------|
 | [`domains/arcgis`](domains/arcgis/README.md) | ArcGIS Enterprise / Pro automation with `arcgis`, `arcpy`, admin REST | doc links, data-store operation map, verified recipes, symbol catalog, domain rules, Python-environment note |
+| [`domains/exb`](domains/exb/README.md) | ArcGIS Experience Builder custom widgets (Developer Edition) with `jimu-*` and the Maps SDK for JavaScript | per-widget doc layout, user-manual skeleton and rules, dictated widget anatomy and build rules, doc links and where answers live in the installed SDK, operation maps, recipes, symbol catalog, toolchain note |
 
 ### Anatomy of an overlay
 
@@ -172,6 +204,20 @@ domains/<name>/
   AGENTS.<name>.md        sections to merge into the repo's AGENTS.md
   memory/<name>_*.md      pre-seeded memory files (docs, symbols, principles, environment)
 ```
+
+The initializer copies every file of an overlay except its `README.md`, keeping the folder
+layout, so a new overlay that follows this anatomy is picked up without changing a script.
+
+### Building a new overlay
+
+Open an agent session in a repo that already holds real work in the domain and paste
+[`domains/NEW-DOMAIN-PROMPT.md`](domains/NEW-DOMAIN-PROMPT.md). The agent surveys the
+repo, asks guided questions (scope, versions, which gotchas are real, which conventions
+are domain rules versus personal preference, which names are confidential), sorts every
+fact into domain / preference / project / secret, and writes the overlay to
+`agents-docs-kit-out/domains/<name>/` for copying into this kit. Running it in a second
+repo of the same domain, with the first result copied in, confirms what is shared and
+questions what appears in only one.
 
 Rules for overlay content:
 
