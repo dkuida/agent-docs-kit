@@ -195,7 +195,7 @@ An overlay never replaces the general files; it adds to them.
 | Overlay | For | Adds |
 |---------|-----|------|
 | [`domains/arcgis`](domains/arcgis/README.md) | ArcGIS Enterprise / Pro automation with `arcgis`, `arcpy`, admin REST | doc links, data-store operation map, verified recipes, symbol catalog, domain rules, Python-environment note |
-| [`domains/arcgis-ts`](domains/arcgis-ts/README.md) | Node / TypeScript backends calling ArcGIS Enterprise with ArcGIS REST JS | auth patterns (user token, app token, API key, login gate, read-only tokens), mock-portal testing and safe record / replay, Esri auth doc links, toolchain note. REST JS catalog and Enterprise quirks still to come from a second repo |
+| [`domains/arcgis-ts`](domains/arcgis-ts/README.md) | Node / TypeScript backends calling ArcGIS Enterprise with ArcGIS REST JS | auth patterns (user token, app token, API key, login gate, read-only tokens), a question at setup on whether login checks may be cached, REST JS / Enterprise recipes, mock-portal testing and safe record / replay, Esri doc links, toolchain note. REST JS catalog still to come |
 | [`domains/exb`](domains/exb/README.md) | ArcGIS Experience Builder custom widgets (Developer Edition) with `jimu-*` and the Maps SDK for JavaScript | per-widget doc layout, user-manual skeleton and rules, dictated widget anatomy and build rules, doc links and where answers live in the installed SDK, operation maps, recipes, symbol catalog, toolchain note |
 
 ### Anatomy of an overlay
