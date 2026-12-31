@@ -180,8 +180,9 @@ Shipped in `general/AGENTS.md`; a project can remove any of them:
    `general/` plus the copies listed in the overlay's `README.md`.
 2. Open an agent session at the target folder and paste `BOOTSTRAP-PROMPT.md` — followed
    by `BOOTSTRAP-ADDENDUM.md` if an overlay was copied.
-3. The agent surveys the repo, folds notes that already exist into the kit's files (your
-   own instruction and requirement files are linked, never rewritten), fills in the
+3. The agent surveys the repo, folds notes that already exist into the kit's files,
+   including `*-ai.md` planning files, which the kit replaces (your own instruction and
+   requirement files are linked, never rewritten), fills in the
    skeletons and the `AGENTS.md` placeholders, and reports open questions (runtime, which
    operations are destructive, …).
 4. Once you have confirmed the report, the agent deletes `BOOTSTRAP-PROMPT.md` and the

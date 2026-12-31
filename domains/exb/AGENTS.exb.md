@@ -68,11 +68,7 @@ this file.
   contract. Child components receive a `formatMessage` function rather than `intl` or the
   widget props.
 - **Preference — per-feature requirement folders.** Each feature has a folder
-  `<notes dir>/<feature>/` (outside `src/`) with the human's `requirements.md`. Before
-  changing code, write or regenerate `requirements-ai.md` (the requirement as understood),
-  `instructions-ai.md` (the planned steps), and `progress-ai.md` (a minimal checklist),
-  then stop for review. This is the standing request that permits these planning files;
-  what stays true after the feature is finished is carried into the living docs.
+  `<notes dir>/<feature>/` (outside `src/`) with the human's `requirements.md`.
 
 ## Manual (add as its own section; a deliverable the human wants, not a rule of ExB)
 

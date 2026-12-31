@@ -109,5 +109,11 @@ Rules for these files:
   (`name`, `description`, `metadata.type`); link files with `[[name]]`. Typical ones:
   `runtime.md`, `working_preferences.md`, `<topic>_principles.md`, `<topic>_inventory.md`.
 - **No other planning or analysis documents** unless the human asks for them.
+- **No `*-ai.md` files** (`requirements-ai.md`, `instructions-ai.md`, `progress-ai.md`, …):
+  these docs replace them, even where an older instruction asks for them. If one turns up,
+  move what is still true here: requirement and reasons → `project_codebase.md`, status →
+  `code-index.md` and `project_codebase.md`, recipes → `docs.md`, open steps → "What's Next".
+  Then delete it, asking first if git does not hold its current content. The human's
+  `requirements.md` stays.
 - **The code wins.** Before relying on a file, function or flag named in these docs, check
   it still exists; a mismatch means fix the doc.

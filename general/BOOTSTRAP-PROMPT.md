@@ -43,11 +43,26 @@ twice.
      every fact into the kit file that owns it (the table above decides), keeping one
      statement of each fact. A fact that contradicts code or another note is shown to me,
      not silently resolved. Then delete the migrated files and list them in the report —
-     git keeps them.
+     git keeps them. A file git does not hold in its current form (untracked, ignored, or
+     with uncommitted changes) is deleted only after I agree.
+   - **AI planning files** (`*-ai.md`: `requirements-ai.md`, `instructions-ai.md`,
+     `progress-ai.md`, … in any folder, ignored ones included): the kit replaces them.
+     Migrate what is still true, checked against the code, then delete them as above:
+
+     | Found in | Goes to |
+     |----------|---------|
+     | `requirements-ai.md` — the requirement as understood | the use case's bullet in `memory/project_codebase.md`; an interpretation the human's own requirements do not confirm is an open question in the report |
+     | `instructions-ai.md` — planned steps | reasons and design decisions → `memory/project_codebase.md`; library facts and recipes → `memory/docs.md` or the overlay's file; steps not done yet → "What's Next" in `agents/code-index.md`; finished steps are dropped |
+     | `progress-ai.md` — checklist | use-case status in `code-index.md` and `project_codebase.md`, from the code and not from the tick; open items → "What's Next" |
+     | any other `*-ai.md` | the file that owns each fact (the table above) |
+
+     The human's `requirements.md` next to them stays, and wins where they differ.
    - **The human's own instructions and requirements** (an existing `CLAUDE.md`,
      `instructions.md`, `requirements.md`, rule files for other tools): do not move,
      rewrite, or copy them. Link them from `AGENTS.md` and follow them. If one conflicts
-     with this prompt, ask me. Report references in them that no longer resolve.
+     with this prompt, ask me. Report references in them that no longer resolve. One
+     exception needs no question: a rule there to write `*-ai.md` files is superseded by
+     this kit. Do not follow it, and quote it in the report so I can remove it.
 3. **Make the instructions findable.** Claude Code loads `CLAUDE.md`, not `AGENTS.md`:
    keep the shipped `CLAUDE.md` (only `@AGENTS.md`) next to `AGENTS.md`, or, if a
    `CLAUDE.md` already existed, add the line `@AGENTS.md` to it and change nothing else.
@@ -220,4 +235,6 @@ with the reason), and domain files (`<topic>_principles.md`, `<topic>_inventory.
   else you write. If git would check them out as CRLF (`core.autocrlf=true` and no
   `.gitattributes` rule covering them), say so in the report and propose the rule
   (`* text=auto eol=lf`); do not change git settings yourself.
-- **Do not create other planning/analysis documents** unless I ask for them.
+- **Do not create other planning/analysis documents** unless I ask for them, and never
+  `*-ai.md` files: plans are discussed in the session, and what stays true goes into the
+  files above.
