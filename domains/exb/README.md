@@ -23,6 +23,7 @@ complete set, and is treated as "the repo" by the general prompt.
     manifest.json  config.json  icon.svg  src/…  tests/     ← dictated by the framework
     AGENTS.md  CLAUDE.md (only "@AGENTS.md")                ← living docs (never shipped)
     agents/code-index.md
+    .agents/skills/  .claude/  tools/link-claude-skill.mjs  ← skills and their linker (never shipped)
     memory/MEMORY.md  project_codebase.md  api_map.md  docs.md  exb_*.md
     manual/manual.md  images/  (manual.pdf, generated)      ← user manual (never shipped)
 ```

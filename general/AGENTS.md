@@ -69,6 +69,20 @@ managers; engines don't call engines; nothing calls up.
 
 Never write secret values into any doc — names and defaults only.
 
+## Skills
+
+Skills are kept in `.agents/skills/<name>/SKILL.md`, shared by every agent. Claude Code
+reads `.claude/skills/`, which holds only generated links that git ignores: edit and add
+skills under `.agents/skills/`, never through `.claude/`. After a fresh clone or a new
+skill, run `node tools/link-claude-skill.mjs` (any OS, safe to repeat; it stops rather
+than replace something else).
+
+After removing or renaming a skill, delete its old link in `.claude/skills/` by hand.
+
+| Skill | Use when |
+|-------|----------|
+| `<name>` | <task that should trigger it> |
+
 ## Memory / docs — keep in sync
 
 Read `memory/MEMORY.md` first, every session. The human's own instructions and
@@ -92,6 +106,7 @@ Detailed references:
 - config or dependency changed → the tables in `code-index.md`, `project_codebase.md`,
   this file, and the example config file
 - new memory file → one line in `MEMORY.md`
+- skill added/removed → the Skills table in this file, then run the link script
 - planned item done, or a new one appears → "What's Next" in `code-index.md`
 
 Rules for these files:

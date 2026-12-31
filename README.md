@@ -48,6 +48,8 @@ cheap to keep current.
 | `memory/MEMORY.md` | Which memory files exist, and when should I read each? | one line per file | a memory file is added |
 | `AGENTS.md` | How must an agent work here? | standing instructions | conventions change |
 | `CLAUDE.md` | (makes Claude Code load `AGENTS.md`) | one line: `@AGENTS.md` | never |
+| `.agents/skills/` | Which skills does this repo carry? | one folder per skill, with a `SKILL.md` | a skill is added or changed |
+| `tools/link-claude-skill.mjs` | (makes Claude Code find the skills) | links `.agents/skills/*` into `.claude/skills/` | never |
 
 ### `agents/code-index.md` — the file map
 
@@ -117,6 +119,18 @@ docs kept for a sub-folder (a package or plugin) when the session is opened high
 The "keep in sync" section of `AGENTS.md` turns the files from a one-off snapshot into
 part of the definition of done: the docs are updated in the same change as the code, by
 the agent that made the change.
+
+### `.agents/skills/` — one copy of each skill, linked for Claude Code
+
+Skills are kept once, in `.agents/skills/<name>/`, where Codex and other agents find them.
+Claude Code reads `.claude/skills/`, so `node tools/link-claude-skill.mjs` links each skill
+there. It needs only Node, no packages, and is the same command on every OS.
+
+It makes a directory junction on Windows and a relative symlink elsewhere. Run it after a
+fresh clone and after adding a skill. Working links are kept, and anything else already at
+the destination stops the script before it changes something. The links are ignored by the
+shipped `.claude/.gitignore`, because git would otherwise add a junction's files as a
+second copy. `agents/` (without the dot) is separate: it holds the code index.
 
 ## Architecture stance
 
@@ -207,6 +221,7 @@ domains/<name>/
   BOOTSTRAP-ADDENDUM.md   pasted after the general prompt: how to merge, extra sync rules
   AGENTS.<name>.md        sections to merge into the repo's AGENTS.md
   memory/<name>_*.md      pre-seeded memory files (docs, symbols, principles, environment)
+  .agents/skills/<skill>/ optional: skills for the domain
 ```
 
 The initializer copies every file of an overlay except its `README.md`, keeping the folder

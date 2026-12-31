@@ -90,7 +90,8 @@ $copied = 0
 $kept = 0
 
 function Copy-Tree([string]$source, [string]$exclude) {
-    foreach ($file in Get-ChildItem -LiteralPath $source -Recurse -File | Sort-Object FullName) {
+    # -Force: outside Windows, dot folders such as .agents count as hidden.
+    foreach ($file in Get-ChildItem -LiteralPath $source -Recurse -File -Force | Sort-Object FullName) {
         $relative = $file.FullName.Substring($source.Length + 1)
         if ($relative -eq $exclude) { continue }
         $destination = Join-Path $target $relative

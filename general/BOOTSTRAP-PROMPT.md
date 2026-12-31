@@ -3,7 +3,8 @@
 > Paste this whole file into a fresh agent session opened at the root of the repo.
 > It sets up, and then keeps maintaining, four "living" reference files plus an index.
 > Skeletons for every file ship alongside this prompt (`agents/`, `memory/`, `AGENTS.md`,
-> `CLAUDE.md`); if they are already in the repo, fill them in instead of recreating them.
+> `CLAUDE.md`, `.agents/`, `tools/`); if they are already in the repo, fill them in
+> instead of recreating them.
 > If a domain overlay was copied in as well, paste its `BOOTSTRAP-ADDENDUM.md` after this.
 
 ## Your task
@@ -70,6 +71,15 @@ twice.
    larger repo), this nested `CLAUDE.md` is what makes Claude Code load them when it works
    on files there. Add the equivalent for any other agent I use that does not read
    `AGENTS.md`.
+
+   **Skills** live in `.agents/skills/<name>/` and are linked into `.claude/skills/` for
+   Claude Code. If the repo has real skill folders in `.claude/skills/`, propose moving
+   them to `.agents/skills/` (`git mv` when tracked) and do it once I agree. Then run
+   `node tools/link-claude-skill.mjs` and fill in the Skills table in `AGENTS.md`. If the
+   script refuses a path, report it; do not delete what is there. If the repo already
+   links its skills with a script of its own, keep that one, delete the shipped one, and
+   correct the Skills section to match.
+   If the repo has a `package.json`, propose the command as its `postinstall` script.
 4. **Architecture.**
    - If the repo already has a recognisable architecture, **document it as it is**. Do
      not restructure. You may note in your report where IDesign layering would differ.
@@ -129,6 +139,7 @@ Treat these files as part of the definition of done. In the **same change** as t
 | Config / env var added, removed, or default changed | config tables in `code-index.md`, `project_codebase.md`, `AGENTS.md`, and the example config file |
 | Dependency added / removed | Dependencies table in `code-index.md` |
 | A new memory file is created | one line in `memory/MEMORY.md` |
+| A skill is added / removed | the Skills table in `AGENTS.md`; run the link script |
 | A planned item is done or a new one appears | "What's Next" in `code-index.md` |
 
 At the start of a session read `memory/MEMORY.md`, then the files it points to that are
